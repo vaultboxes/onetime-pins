@@ -213,10 +213,7 @@ export default {
     return new Response(HTML, {
       headers: { 'Content-Type': 'text/html;charset=UTF-8' }
     });
-  }
-}
-
-const HTML = `<!DOCTYPE html>
+    const HTML = `<!DOCTYPE html>
 <html>
 <head>
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -274,3 +271,7 @@ load();
 setInterval(load, 30000); // auto-refresh every 30s
 </script>
 </body></html>`;
+  }
+}
+
+
