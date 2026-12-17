@@ -2,10 +2,8 @@ name = "onetime-pins"
 main = "worker.js"
 compatibility_date = "2026-12-17"
 
-# Serve your frontend files from ./public
-# If your HTML is in the root, change "public" back to "."
 [assets]
-directory = "public"
+directory = "."
 binding = "ASSETS"
 run_worker_first = true
 
@@ -14,6 +12,5 @@ binding = "DB"
 database_name = "onetime-pins"
 database_id = "48be3370-f0cb-40f5-878d-b51d43449a8e"
 
-# Optional: auto-cleanup expired sessions/pins every hour
 [triggers]
 crons = ["0 * * * *"]
