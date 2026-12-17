@@ -1,0 +1,13 @@
+name = "onetime-pins"
+main = "src/worker.js"
+compatibility_date = "2026-12-17"
+
+[assets]
+directory = "./public"
+binding = "ASSETS"
+run_worker_first = true
+
+[[d1_databases]]
+binding = "DB"
+database_name = "onetime-pins"
+database_id = "REPLACE_WITH_YOUR_D1_DATABASE_ID"

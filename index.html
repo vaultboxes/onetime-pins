@@ -1,12 +1,27 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>OneTime Pins</title>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#101827"><title>OneTime Pins</title>
+  <link rel="stylesheet" href="/styles.css">
 </head>
 <body>
-    <h1>OneTime Pins</h1>
-    <p>Your OneTime Pins website is coming soon.</p>
-</body>
-</html>
+  <header class="topbar"><a class="brand" href="/"> <span class="mark">1×</span><span>OneTime <b>Pins</b></span></a><span class="secure"><i></i> Secure PIN service</span></header>
+  <main class="shell">
+    <section id="loginView" class="panel auth-panel">
+      <div class="eyebrow">ADMINISTRATOR ACCESS</div><h1>Welcome back.</h1><p class="muted">Sign in to create and manage single-use PINs.</p>
+      <form id="loginForm"><label for="password">Admin password</label><input id="password" type="password" autocomplete="current-password" required placeholder="Enter your admin password"><button class="primary" type="submit">Sign in <span>→</span></button></form>
+      <p id="loginMessage" class="message" role="status"></p><p class="fine">Administration is restricted to authorized users.</p>
+    </section>
+    <section id="dashboardView" hidden>
+      <div class="welcome"><div><div class="eyebrow">CONTROL PANEL</div><h1>PIN dashboard</h1><p class="muted">Create one-time access codes and monitor their status.</p></div><button id="logoutButton" class="ghost">Sign out</button></div>
+      <div class="stats"><article class="stat"><span>Total PINs</span><strong id="totalCount">0</strong></article><article class="stat"><span>Available</span><strong id="availableCount">0</strong></article><article class="stat"><span>Redeemed</span><strong id="usedCount">0</strong></article></div>
+      <div class="grid">
+        <section class="panel create-panel"><div class="eyebrow">NEW ACCESS CODE</div><h2>Generate a PIN</h2><form id="createForm"><label for="expiry">Expires after</label><select id="expiry"><option value="15">15 minutes</option><option value="60" selected>1 hour</option><option value="360">6 hours</option><option value="1440">24 hours</option><option value="10080">7 days</option></select><label for="note">Internal note <span class="optional">optional</span></label><input id="note" maxlength="120" placeholder="e.g. Visitor access"><button class="primary" type="submit">Generate secure PIN <span>✦</span></button></form><div id="newPin" class="new-pin" hidden><span>NEW PIN — COPY IT NOW</span><strong id="newPinValue"></strong><button id="copyPin" class="ghost small">Copy PIN</button><p>This PIN is shown only once. Store it securely.</p></div><p id="createMessage" class="message" role="status"></p></section>
+        <section class="panel list-panel"><div class="list-heading"><div><div class="eyebrow">ACCESS CONTROL</div><h2>Recent PINs</h2></div><button id="refreshButton" class="ghost small">↻ Refresh</button></div><div class="table-wrap"><table><thead><tr><th>PIN</th><th>Created</th><th>Expires</th><th>Status</th><th></th></tr></thead><tbody id="pinsTable"><tr><td colspan="5" class="empty">No PINs yet. Generate your first one.</td></tr></tbody></table></div></section>
+      </div>
+    </section>
+    <section class="panel redeem-panel"><div class="eyebrow">HAVE A PIN?</div><h2>Redeem a one-time PIN</h2><p class="muted">Enter your 8-digit code. Successful redemption permanently uses the PIN.</p><form id="redeemForm"><label for="redeemPin">Your PIN</label><input id="redeemPin" inputmode="numeric" pattern="[0-9]{8}" maxlength="8" placeholder="00000000" required><button class="secondary" type="submit">Verify PIN <span>→</span></button></form><p id="redeemMessage" class="message" role="status"></p></section>
+    <footer>OneTime Pins <span>•</span> Single-use access, by design.</footer>
+  </main><script src="/app.js" defer></script>
+</body></html>
