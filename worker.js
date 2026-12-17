@@ -188,3 +188,89 @@ export default {
     ]);
   },
 };
+export default {
+  async fetch(request, env) {
+    const url = new URL(request.url);
+
+    // CORS headers
+    const cors = {
+      'Access-Control-Allow-Origin': '*',
+      'Access-Control-Allow-Methods': 'GET, OPTIONS',
+      'Access-Control-Allow-Headers': 'Content-Type',
+    };
+    if (request.method === 'OPTIONS') return new Response(null, { headers: cors });
+
+    // API: GET /api/vehicles
+    if (url.pathname === '/api/vehicles') {
+      const { results } = await env.DB.prepare(
+        `SELECT vehicle_name, registration, status, driver, location, updated_at 
+         FROM vehicles ORDER BY vehicle_name ASC`
+      ).all();
+      return Response.json(results, { headers: cors });
+    }
+
+    // Frontend: GET /
+    return new Response(HTML, {
+      headers: { 'Content-Type': 'text/html;charset=UTF-8' }
+    });
+  }
+}
+
+const HTML = `<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Control Room - Fleet</title>
+<style>
+  body{font-family:Arial,sans-serif;background:#0f172a;color:#fff;margin:0;padding:16px}
+  h1{font-size:20px;margin:0 0 4px} p{color:#94a3b8;margin:0 0 16px;font-size:13px}
+  input{width:100%;padding:12px;border-radius:8px;border:0;margin-bottom:12px;font-size:15px}
+  .filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+  .filters button{padding:8px 12px;border-radius:20px;border:0;background:#1e293b;color:#fff;cursor:pointer}
+  .filters button.active{background:#2563eb}
+  table{width:100%;border-collapse:collapse;background:#1e293b;border-radius:10px;overflow:hidden}
+  th{ text-align:left;padding:10px;font-size:12px;color:#94a3b8}
+  td{padding:10px;border-top:1px solid #334155;font-size:13px;vertical-align:top}
+  .badge{padding:4px 8px;border-radius:12px;font-size:11px;font-weight:bold;white-space:nowrap}
+  .Driving{background:#166534}.Stationary{background:#854d0e}.Ignition\\ Off{background:#334155}
+  .Lost\\ Visibility{background:#7f1d1d}.No\\ Signal{background:#991b1b}
+  @media(max-width:700px){ table,thead,tbody,tr,th,td{display:block} th{display:none} td{border:0} tr{border-bottom:8px solid #0f172a} }
+</style>
+</head>
+<body>
+<h1>🚚 Control Room - Fleet Live</h1>
+<p id="count">Loading...</p>
+<input id="search" placeholder="Search vehicle, reg, driver, location...">
+<div class="filters">
+  <button class="active" data-f="All">All</button>
+  <button data-f="Driving">Driving</button>
+  <button data-f="Ignition Off">Ignition Off</button>
+  <button data-f="Lost Visibility">Lost Visibility</button>
+  <button data-f="No Signal">No Signal</button>
+  <button data-f="Stationary">Stationary</button>
+</div>
+<table><thead><tr><th>Vehicle Name</th><th>Registration</th><th>Status</th><th>Driver</th><th>Location</th></tr></thead>
+<tbody id="rows"></tbody></table>
+<script>
+let all=[]; let filter='All';
+async function load(){
+  const r=await fetch('/api/vehicles'); all=await r.json(); render();
+}
+function render(){
+  const q=document.getElementById('search').value.toLowerCase();
+  const filtered=all.filter(v=>{
+    const matchFilter = filter==='All' || v.status===filter;
+    const matchSearch = (v.vehicle_name+' '+v.registration+' '+v.driver+' '+v.location).toLowerCase().includes(q);
+    return matchFilter && matchSearch;
+  });
+  document.getElementById('count').textContent = filtered.length + ' vehicles shown | ' + all.length + ' total';
+  document.getElementById('rows').innerHTML = filtered.map(v=>\`
+    <tr><td><b>\${v.vehicle_name}</b></td><td>\${v.registration}</td><td><span class="badge \${v.status}">\${v.status}</span></td><td>\${v.driver}</td><td>\${v.location}</td></tr>
+  \`).join('') || '<tr><td colspan=5>No vehicles found</td></tr>';
+}
+document.getElementById('search').addEventListener('input', render);
+document.querySelectorAll('.filters button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.filters button').forEach(x=>x.classList.remove('active'));b.classList.add('active');filter=b.dataset.f;render();});
+load();
+setInterval(load, 30000); // auto-refresh every 30s
+</script>
+</body></html>`;
