@@ -2,11 +2,6 @@ name = "onetime-pins"
 main = "worker.js"
 compatibility_date = "2026-12-17"
 
-[assets]
-directory = "."
-binding = "ASSETS"
-run_worker_first = true
-
 [[d1_databases]]
 binding = "DB"
 database_name = "onetime-pins"
